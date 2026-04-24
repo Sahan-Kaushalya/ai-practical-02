@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Success</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+		<script src="https://cdn.tailwindcss.com"></script>
+		<script>
+			tailwind.config = {
+				theme: {
+					extend: {
+						colors: {
+							brand: "#F6E73B",
+						},
+					},
+				},
+			};
+		</script>
+		<style>
+			body {
+				font-family: "Plus Jakarta Sans", sans-serif;
+			}
+			@keyframes pulseSoft {
+				0%,
+				100% {
+					transform: scale(1);
+				}
+				50% {
+					transform: scale(1.05);
+				}
+			}
+			.pulse-soft {
+				animation: pulseSoft 2.6s ease-in-out infinite;
+			}
+		</style>
+	</head>
+	<body class="min-h-screen bg-black text-white">
+		<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+			<div class="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/10 blur-3xl"></div>
+		</div>
+
+		<main class="mx-auto flex min-h-screen w-full max-w-xl items-center px-6 py-10">
+			<section class="w-full rounded-3xl border border-zinc-800 bg-zinc-900/90 p-8 text-center shadow-[0_20px_80px_rgba(0,0,0,0.6)]">
+				<div class="pulse-soft mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-brand/50 bg-brand/10 text-brand">
+					<svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+						<path d="M20 6 9 17l-5-5"></path>
+					</svg>
+				</div>
+				<h1 class="mt-6 text-4xl font-extrabold text-brand">Success</h1>
+				<p id="successMessage" class="mx-auto mt-3 max-w-md text-zinc-300">Your action completed successfully.</p>
+				<a
+					href="./index.html"
+					class="mt-8 inline-flex h-11 items-center justify-center rounded-xl bg-brand px-6 font-bold text-black transition hover:brightness-95"
+				>
+					Back to Login
+				</a>
+			</section>
+		</main>
+
+		<script>
+			const params = new URLSearchParams(window.location.search);
+			const type = params.get("type");
+			const name = params.get("name");
+			const successMessage = document.getElementById("successMessage");
+
+			if (type === "registration") {
+				successMessage.textContent = name
+					? `Registration successful, ${name}. Your account is ready.`
+					: "Registration successful. Your account is ready.";
+			}
+		</script>
+	</body>
+</html>
